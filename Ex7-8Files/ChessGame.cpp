@@ -26,6 +26,12 @@ int ChessGame::handleMove(const std::string& move)
 
 std::string ChessGame::getBoardString() const
 {
-    // Only for now
+    // Only for now 
     return "rnbqkbnrpppppppp################################PPPPPPPPRNBQKBNR0";
+}
+
+
+bool ChessGame::isUpper(char c)
+{
+    return (c >= 'A' && c <= 'Z'); 
 }
