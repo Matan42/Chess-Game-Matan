@@ -66,7 +66,7 @@ int main()
 
         // Giving the GUI the code (0 - 8)
         string resultStr = std::to_string(result);
-        strcpy_s(msgToGraphics, resultStr.c_str());
+        strcpy(msgToGraphics, resultStr.c_str());
         p.sendMessageToGraphics(msgToGraphics);
 
         // Getting the next messge
