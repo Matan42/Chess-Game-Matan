@@ -12,6 +12,7 @@ in order to read and write information from and to the Backend
 #include <stdlib.h>
 #include <string>
 #include <chrono>
+#include <cstring>
 
 using std::cout;
 using std::endl;
@@ -51,7 +52,7 @@ int main()
     char msgToGraphics[1024];
 
     // Sending the starting situation
-    strcpy_s(msgToGraphics, game.getBoardString().c_str());
+    strcpy(msgToGraphics, game.getBoardString().c_str());
     p.sendMessageToGraphics(msgToGraphics);
 
     // Gettting a message from the Front-End (GUI)
