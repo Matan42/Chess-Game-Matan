@@ -46,7 +46,7 @@ int main()
 
 
     // After the connection was goos we start the game (Create it)
-    ChessGame game;  
+    ChessGame game;
 
     char msgToGraphics[1024];
 

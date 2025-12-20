@@ -1,6 +1,6 @@
 #pragma once
 #include "Point.h"
-#include "Board.h"
+
 
 class Piece
 {
@@ -24,7 +24,7 @@ public:
     */
     virtual ~Piece();
 
-    virtual bool isMoveLegal(const Point& from, const Point& to ,const Board& b) const = 0;
+    virtual bool isMoveLegal(const Point& from, const Point& to) const = 0;
 
     virtual void move(const Point& to);
 
@@ -52,6 +52,4 @@ public:
     // Input: none
     // Output: white - true, otherwise - false
     bool isWhitePiece() const;
-    
-    
 };

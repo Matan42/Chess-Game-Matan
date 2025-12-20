@@ -1,3 +1,4 @@
+
 #include "Piece.h"
 Piece::Piece(const Point& position, char symbol)
 {

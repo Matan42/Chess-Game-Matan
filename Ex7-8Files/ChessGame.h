@@ -38,10 +38,4 @@ public:
     Output format: 64 characters + current turn + null terminator
     */
     std::string getBoardString() const;
-
-
-    /*
-    Static function to check if a char is Uppercase
-    */
-    bool static isUpper(char c);
 };

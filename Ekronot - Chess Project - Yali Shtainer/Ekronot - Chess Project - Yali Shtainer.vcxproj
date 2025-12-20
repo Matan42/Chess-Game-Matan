@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -19,20 +19,21 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Ex7-8Files\Board.cpp" />
     <ClCompile Include="..\Ex7-8Files\ChessGame.cpp" />
+    <ClCompile Include="..\Ex7-8Files\Pawn.cpp" />
     <ClCompile Include="..\Ex7-8Files\Piece.cpp" />
     <ClCompile Include="..\Ex7-8Files\Point.cpp" />
-    <ClCompile Include="..\Ex7-8Files\Rook.cpp" />
     <ClCompile Include="..\Ex7-8Files\Source.cpp" />
     <ClCompile Include="..\Ex7-8Files\stdafx.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Ex7-8Files\Board.h" />
     <ClInclude Include="..\Ex7-8Files\ChessGame.h" />
+    <ClInclude Include="..\Ex7-8Files\Pawn.h" />
     <ClInclude Include="..\Ex7-8Files\Piece.h" />
     <ClInclude Include="..\Ex7-8Files\Pipe.h" />
     <ClInclude Include="..\Ex7-8Files\Point.h" />
-    <ClInclude Include="..\Ex7-8Files\Rook.h" />
     <ClInclude Include="..\Ex7-8Files\stdafx.h" />
     <ClInclude Include="..\Ex7-8Files\targetver.h" />
   </ItemGroup>

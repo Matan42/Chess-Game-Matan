@@ -1,3 +1,4 @@
+
 #include "ChessGame.h"
 #include "Board.h"   
 
@@ -14,24 +15,26 @@ ChessGame::~ChessGame()
 
 int ChessGame::handleMove(const std::string& move)
 {
-    // TODO (בהמשך):
-    // 1. בדיקת פורמט "e2e4"
-    // 2. המרה ל-Point
-    // 3. קריאה ל-board->movePiece(from, to)
-    // 4. החזרת קוד 0-8
+    // Expected format: e2e4
+    if (move.length() != 4)
+        return 7; // invalid format
 
-    // מימוש זמני כדי לא לשבור את החיבור
-    return 0;
+    // Varaibels 
+    int fromX = 0, fromY = 0, toX = 0, toY = 0;
+
+    fromX = move[0] - 'a';
+    fromY = 8 - (move[1] - '0');
+    toX = move[2] - 'a';
+    toY = 8 - (move[3] - '0');
+
+    Point from(fromX, fromY);
+    Point to(toX, toY);
+
+    return board->movePiece(from, to);
 }
 
 std::string ChessGame::getBoardString() const
 {
-    // Only for now 
+    // Only for now
     return "rnbqkbnrpppppppp################################PPPPPPPPRNBQKBNR0";
-}
-
-
-bool ChessGame::isUpper(char c)
-{
-    return (c >= 'A' && c <= 'Z'); 
 }
