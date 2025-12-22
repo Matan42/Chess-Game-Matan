@@ -2,7 +2,10 @@
 This file servers as an example of how to use Pipe.h file.
 It is recommended to use the following code in your project,
 in order to read and write information from and to the Backend
+// I added this because of the problem it showed in Visual Studio
 */
+
+#define _CRT_SECURE_NO_WARNINGS 
 
 #include "Pipe.h"
 // The connection between all
@@ -50,6 +53,7 @@ int main()
     ChessGame game;
 
     char msgToGraphics[1024];
+
 
     // Sending the starting situation
     strcpy(msgToGraphics, game.getBoardString().c_str());

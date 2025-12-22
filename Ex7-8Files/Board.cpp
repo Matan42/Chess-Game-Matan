@@ -1,6 +1,7 @@
 #include "Board.h"
 #include "Pawn.h"
-#include <cmath>
+#include "Knight.h"
+#include "Bishop.h"
 
 // Constructor / Destructor
 Board::Board()
@@ -45,15 +46,11 @@ void Board::clearBoard()
     }
 }
 
-bool Board::isInsideBoard(const Point& p) const
-{
-    return p.isValid();
-}
 
 // Public methods
 Piece* Board::getPieceAt(const Point& p) const
 {
-    if (!isInsideBoard(p))
+    if (!p.isValid())
         return nullptr;
 
     return board[p.getY()][p.getX()];
@@ -64,89 +61,26 @@ bool Board::isWhiteTurn() const
     return whiteTurn;
 }
 
-int Board::movePiece(const Point& from, const Point& to)
+
+void Board::movePieceRaw(const Point& from, const Point& to)
 {
-    // Check borders
-    if (!isInsideBoard(from) || !isInsideBoard(to))
-        return 1; // invalid position
+    Piece* piece = board[from.getY()][from.getX()];
+    Piece* target = board[to.getY()][to.getX()];
 
-    // Checking source piece
-    Piece* piece = getPieceAt(from);
-    if (piece == nullptr)
-        return 2; // no piece at source
-
-    // Check turn
-    if (piece->isWhitePiece() != whiteTurn)
-        return 3; // wrong turn
-
-    // Check validity of move for the piece
-    if (!piece->isMoveLegal(from, to))
-        return 4; // illegal move for piece
-
-    // Pawn diagonal move requires capture
-    if ((piece->getSymbol() == 'P' || piece->getSymbol() == 'p') &&
-        std::abs(to.getX() - from.getX()) == 1 &&
-        to.getY() - from.getY() == (piece->isWhitePiece() ? -1 : 1) &&
-        getPieceAt(to) == nullptr)
-    {
-        return 4;
-    }
-
-    // Pawn forward move must land on empty square
-    if ((piece->getSymbol() == 'P' || piece->getSymbol() == 'p') &&
-        from.getX() == to.getX() &&
-        getPieceAt(to) != nullptr)
-    {
-        return 6; // pawn blocked
-    }
-
-    // Knight can jump, others cannot
-    if (piece->getSymbol() != 'N' && piece->getSymbol() != 'n')
-    {
-        if (!isPathClear(from, to))
-            return 6; // path blocked
-    }
-
-    // Check destination
-    Piece* target = getPieceAt(to);
-    if (target != nullptr)
-    {
-        // You can not capture your own piece
-        if (target->isWhitePiece() == piece->isWhitePiece())
-            return 5; // same color
-
+    if (target)
         delete target;
-        board[to.getY()][to.getX()] = nullptr;
-    }
 
-    // Do the move
     board[to.getY()][to.getX()] = piece;
     board[from.getY()][from.getX()] = nullptr;
     piece->move(to);
 
-    // Switch turn
     whiteTurn = !whiteTurn;
-
-    return 0; // success
-}
-
-void Board::initBoard()
-{
-    // Variables
-    int i = 0;
-
-    // For now we only initialize pawns
-    for (i = 0; i < BOARD_SIZE; ++i)
-    {
-        board[1][i] = new Pawn(Point(i, 1), 'p'); // black pawns
-        board[6][i] = new Pawn(Point(i, 6), 'P'); // white pawns
-    }
 }
 
 bool Board::isPathClear(const Point& from, const Point& to) const
 {
-    // Variables
-    int dx = 0, dy = 0, stepX = 0, stepY = 0, x = 0, y = 0;
+	// Variables
+	int dx = 0, dy = 0, stepX = 0, stepY = 0, x = 0, y = 0;
 
     dx = to.getX() - from.getX();
     dy = to.getY() - from.getY();
@@ -167,4 +101,27 @@ bool Board::isPathClear(const Point& from, const Point& to) const
     }
 
     return true;
+}
+
+void Board::initBoard()
+{
+	// Variables
+	int  i = 0;
+
+	// Placing Pieces
+    for (i = 0; i < BOARD_SIZE; ++i)
+    {
+        board[1][i] = new Pawn(Point(i, 1), 'p');
+        board[6][i] = new Pawn(Point(i, 6), 'P');
+    }
+
+    board[0][1] = new Knight(Point(1, 0), 'n');
+    board[0][6] = new Knight(Point(6, 0), 'n');
+    board[7][1] = new Knight(Point(1, 7), 'N');
+    board[7][6] = new Knight(Point(6, 7), 'N');
+
+    board[0][2] = new Bishop(Point(2, 0), 'b');
+    board[0][5] = new Bishop(Point(5, 0), 'b');
+    board[7][2] = new Bishop(Point(2, 7), 'B');
+    board[7][5] = new Bishop(Point(5, 7), 'B');
 }

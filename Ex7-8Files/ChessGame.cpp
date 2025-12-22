@@ -1,10 +1,10 @@
-
 #include "ChessGame.h"
-#include "Board.h"   
+#include "Board.h"
+#include "MoveValidator.h"
 
 ChessGame::ChessGame()
 {
-    // For now just creating a board
+    // Create a new game board
     board = new Board();
 }
 
@@ -15,12 +15,12 @@ ChessGame::~ChessGame()
 
 int ChessGame::handleMove(const std::string& move)
 {
+    // Variabels
+	int fromX = 0, fromY = 0, toX = 0, toY = 0;
+
     // Expected format: e2e4
     if (move.length() != 4)
         return 7; // invalid format
-
-    // Varaibels 
-    int fromX = 0, fromY = 0, toX = 0, toY = 0;
 
     fromX = move[0] - 'a';
     fromY = 8 - (move[1] - '0');
@@ -30,11 +30,12 @@ int ChessGame::handleMove(const std::string& move)
     Point from(fromX, fromY);
     Point to(toX, toY);
 
-    return board->movePiece(from, to);
+    // Delegate all logic and validation to MoveValidator
+    return MoveValidator::validateAndMove(*board, from, to);
 }
 
 std::string ChessGame::getBoardString() const
 {
-    // Only for now
+    // Temporary fixed board string (will be built dynamically later)
     return "rnbqkbnrpppppppp################################PPPPPPPPRNBQKBNR0";
 }

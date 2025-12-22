@@ -6,7 +6,7 @@ class Board;   // forward declaration
 /*
 ChessGame
 Responsible for managing the game flow
-Acts as a bridge between the GUI (source.cpp) and the game logic (Board)
+Acts as a bridge between the GUI (source.cpp) and the game logic (MoveValidator)
 */
 class ChessGame
 {

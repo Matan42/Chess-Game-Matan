@@ -16,12 +16,6 @@ private:
     Piece* board[BOARD_SIZE][BOARD_SIZE];   // 8x8 chess board
     bool whiteTurn;       // true = white's turn, false = black's turn
 
-    // Helper methods (internal use only)
-    bool isInsideBoard(const Point& p) const;
-    bool isPathClear(const Point& from, const Point& to) const;
-    bool wouldCauseSelfCheck(const Point& from, const Point& to) const;
-    bool isInCheck(bool white) const;
-
     void clearBoard();
 
 public:
@@ -47,14 +41,13 @@ public:
     */
     Piece* getPieceAt(const Point& p) const;
 
-    /*
-    Attempts to move a piece from 'from' to 'to'
-    Returns a result code (0-8) according to the protocol
-    */
-    int movePiece(const Point& from, const Point& to);
+    // Check if the path is clear between two points
+    bool isPathClear(const Point& from, const Point& to) const;
 
     /*
     Returns true if it is currently white's turn
     */
     bool isWhiteTurn() const;
+
+    void movePieceRaw(const Point& from, const Point& to);
 };
