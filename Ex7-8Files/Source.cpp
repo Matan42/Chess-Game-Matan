@@ -1,3 +1,5 @@
+#define _CRT_SECURE_NO_WARNINGS 
+
 /*
 This file servers as an example of how to use Pipe.h file.
 It is recommended to use the following code in your project,
@@ -5,21 +7,22 @@ in order to read and write information from and to the Backend
 // I added this because of the problem it showed in Visual Studio
 */
 
-#define _CRT_SECURE_NO_WARNINGS 
+#include "ChessGame.h" 
 
-#include "Pipe.h"
-// The connection between all
-#include "ChessGame.h"  
-#include <iostream>
-#include <thread>
-#include <stdlib.h>
-#include <string>
-#include <chrono>
-#include <cstring>
+// Added do the gui will work (It is windows)
+#ifdef _WIN32
+    #include "Pipe.h"
+    // The connection between all 
+    #include <iostream>
+    #include <thread>
+    #include <stdlib.h>
+    #include <string>
+    #include <chrono>
+    #include <cstring>
 
-using std::cout;
-using std::endl;
-using std::string;
+    using std::cout;
+    using std::endl;
+    using std::string;
 
 int main()
 {
@@ -80,3 +83,35 @@ int main()
     p.close();
     return 0;
 }
+
+
+#else
+// Because the actions are in linux maybe it will sort the problem
+#include <iostream>
+#include <string>
+
+int main()
+{
+    ChessGame game;
+    std::string move;
+
+    while (std::cin >> move)
+    {
+        if (move == "quit")
+        {
+            break;
+        }
+
+        int code = game.handleMove(move);
+        std::cout << code << std::endl;
+    }
+    
+    return 0;
+
+}
+
+
+
+
+
+#endif
