@@ -157,7 +157,7 @@ Point Board::findKing(bool whiteKing) const
         for (int x = 0; x < BOARD_SIZE; x++)
         {
             Piece* p = board[y][x];
-            if (p && p->getSymbol() == (whiteKing ? 'k' : 'K'))
+            if (p && p->getSymbol() == (whiteKing ? 'K' : 'k'))
             {
                 return p->getPosition();
             }
