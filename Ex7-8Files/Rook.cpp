@@ -1,7 +1,7 @@
 #include "Rook.h"
 #include "ChessGame.h"
-Rook::Rook(const Point& position, bool isWhite)
-    : Piece(position, isWhite ? 'R' : 'r')
+Rook::Rook(const Point& position, char symbol)
+    : Piece(position, symbol)
 {
 }
 

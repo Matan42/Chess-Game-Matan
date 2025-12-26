@@ -20,7 +20,7 @@ public:
 	Returns:
 		void
 	*/
-	Rook(const Point& position, bool isWhite);
+	Rook(const Point& position, char symbol);
 
 	// Methods
 	/*
