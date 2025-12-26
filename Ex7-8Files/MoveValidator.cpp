@@ -28,7 +28,7 @@ int MoveValidator::validateAndMove(Board& board,
     char s = piece->getSymbol();
 
     // Check for "sliding" pieces
-    if (s == 'B' || s == 'b' || s == 'R' || s == 'r' || s == 'Q' || s == 'q')
+    if (s == 'B' || s == 'b' || s == 'R' || s == 'r' || s == 'Q' || s == 'q' || s == 'K' || s == 'k')
     {
         if (!board.isPathClear(from, to))
             return 6;
