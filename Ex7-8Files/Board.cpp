@@ -197,7 +197,7 @@ bool Board::isInCheck(bool white) const
 
     return false;
 }
-
+/*
 
 bool Board::hasValidMove(bool white) const
 {
@@ -210,7 +210,7 @@ bool Board::hasValidMove(bool white) const
             {
 
 
-                /*
+                
                 if (p->isMoveLegal(Point(x, y), kingPos))
                 {
                     char s = p->getSymbol();
@@ -222,13 +222,13 @@ bool Board::hasValidMove(bool white) const
                     if (!needsPath || isPathClear(Point(x, y), kingPos))
                         return true;
                 }
-                */
+                
             }
         }
     }
 }
 
-
+*/
 
 bool Board::wouldCauseSelfCheck(const Point& from, const Point& to)
 {

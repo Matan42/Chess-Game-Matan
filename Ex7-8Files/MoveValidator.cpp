@@ -93,7 +93,7 @@ int MoveValidator::validateAndMove(Board& board,
     //Try to move while in check
     if (board.isInCheck(board.isWhiteTurn()))
     {
-        return 6;
+    //    return 6;
     }
 
 
