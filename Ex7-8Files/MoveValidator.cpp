@@ -20,7 +20,7 @@ int MoveValidator::validateAndMove(Board& board,
 		return 2;
 
     if (piece->isWhitePiece() != board.isWhiteTurn())
-		return 3;
+		return 2;
 
 	
     Piece* target = board.getPieceAt(to);
