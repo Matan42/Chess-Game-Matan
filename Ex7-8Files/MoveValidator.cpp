@@ -25,15 +25,16 @@ int MoveValidator::validateAndMove(Board& board,
 
     char s = piece->getSymbol();
 
-	// The most general move legality check
-    if (!piece->isMoveLegal(from, to))
+	// All the pieces except pawn (General handling)
+    if (s != 'P' && s != 'p')
     {
-        // Knight illegal board move = 6 (Becasue it shows that there is a problem moving in the board and not the piece itself)
-        if (piece->getSymbol() == 'N' || piece->getSymbol() == 'n')
-            return 6;
-
-        return 4;
-    }
+        if (!piece->isMoveLegal(from, to))
+        {
+            if (s == 'N' || s == 'n')
+				return 6; // Knight specific code
+			return 4;
+        }
+	}
 
 
     // Pawn special handling
