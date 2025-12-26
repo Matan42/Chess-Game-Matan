@@ -235,7 +235,7 @@ bool Board::wouldCauseSelfCheck(const Point& from, const Point& to)
         captured = board[to.getY()][to.getX()];
 
     Piece* moving = board[from.getY()][from.getX()];
-    Piece* captured = board[to.getY()][to.getX()];
+    captured = board[to.getY()][to.getX()];
 
     // Save original position
     Point originalPos = moving->getPosition();
