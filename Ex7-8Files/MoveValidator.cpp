@@ -27,9 +27,16 @@ int MoveValidator::validateAndMove(Board& board,
 
 	// The most general move legality check
     if (!piece->isMoveLegal(from, to))
-        return 4;
+    {
+        // Knight illegal board move = 6 (Becasue it shows that there is a problem moving in the board and not the piece itself)
+        if (piece->getSymbol() == 'N' || piece->getSymbol() == 'n')
+            return 6;
 
-    // 6. Pawn special handling
+        return 4;
+    }
+
+
+    // Pawn special handling
     if (s == 'P' || s == 'p')
     {
 		// Variables
@@ -55,6 +62,11 @@ int MoveValidator::validateAndMove(Board& board,
             // double step: middle square must be empty
             if (std::abs(dy) == 2)
             {
+				// Can do a double step only from starting position
+				int startRow = piece->isWhitePiece() ? 6 : 1;
+				if (from.getY() != startRow)
+					return 6;
+
                 midY = from.getY() + dir;
                 if (board.getPieceAt(Point(from.getX(), midY)) != nullptr)
                     return 6;
