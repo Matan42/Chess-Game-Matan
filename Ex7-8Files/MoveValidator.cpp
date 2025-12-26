@@ -22,12 +22,8 @@ int MoveValidator::validateAndMove(Board& board,
     if (piece->isWhitePiece() != board.isWhiteTurn())
 		return 3;
 
-	// Checking which player's turn it is
+	
     Piece* target = board.getPieceAt(to);
-    if (target && target->isWhitePiece() == piece->isWhitePiece())
-        return 3;
-    
-
 
     char s = piece->getSymbol();
 
@@ -90,23 +86,22 @@ int MoveValidator::validateAndMove(Board& board,
     }
 
 
-    //Try to move while in check
-    if (board.isInCheck(board.isWhiteTurn()))
-    {
-        return 6;
-    }
-
-
     if (board.wouldCauseSelfCheck(from, to))
     {
         return 4;
     }
 
+    if (target && target->isWhitePiece() == piece->isWhitePiece())
+        return 3;
 	
+    bool movingWhite = piece->isWhitePiece();
 
 	// Do the move and because we reached here it is valid plus switch the turn  
     board.movePieceRaw(from, to);
 	board.switchTurn();
+
+    if (board.isInCheck(!movingWhite))
+
     return 0;
 }
 

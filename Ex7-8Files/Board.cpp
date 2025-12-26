@@ -198,7 +198,7 @@ bool Board::isInCheck(bool white) const
     return false;
 }
 
-
+/*
 bool Board::hasValidMove(bool white) const
 {
     for (int y = 0; y < BOARD_SIZE; y++)
@@ -208,9 +208,9 @@ bool Board::hasValidMove(bool white) const
             Piece* p = board[y][x];
             if (p && p->isWhitePiece() != white)
             {
-
-
-                /*
+                
+                
+                
                 if (p->isMoveLegal(Point(x, y), kingPos))
                 {
                     char s = p->getSymbol();
@@ -222,16 +222,19 @@ bool Board::hasValidMove(bool white) const
                     if (!needsPath || isPathClear(Point(x, y), kingPos))
                         return true;
                 }
-                */
+                
             }
         }
     }
 }
-
+*/
 
 
 bool Board::wouldCauseSelfCheck(const Point& from, const Point& to)
 {
+    Piece* captured = nullptr;
+    if (to.isValid())
+        captured = board[to.getY()][to.getX()]
     Piece* moving = board[from.getY()][from.getX()];
     Piece* captured = board[to.getY()][to.getX()];
 
