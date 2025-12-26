@@ -25,12 +25,7 @@ int MoveValidator::validateAndMove(Board& board,
 
     char s = piece->getSymbol();
 
-    // Check for "sliding" pieces
-    if (s == 'B' || s == 'b' || s == 'R' || s == 'r' || s == 'Q' || s == 'q')
-    {
-        if (!board.isPathClear(from, to))
-            return 6;
-    }
+   
 
 	// All the pieces except pawn (General handling)
     if (s != 'P' && s != 'p')
@@ -42,6 +37,13 @@ int MoveValidator::validateAndMove(Board& board,
 			return 4;
         }
 	}
+
+    // Check for "sliding" pieces
+    if (s == 'B' || s == 'b' || s == 'R' || s == 'r' || s == 'Q' || s == 'q')
+    {
+        if (!board.isPathClear(from, to))
+            return 6;
+    }
 
 
     // Pawn special handling
@@ -84,7 +86,7 @@ int MoveValidator::validateAndMove(Board& board,
 
 	
 
-	// Do the move and because we reached here it is valid plus switch the turn
+	// Do the move and because we reached here it is valid plus switch the turn  
     board.movePieceRaw(from, to);
 	board.switchTurn();
     return 0;
