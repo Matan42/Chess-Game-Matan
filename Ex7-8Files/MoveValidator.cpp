@@ -101,6 +101,9 @@ int MoveValidator::validateAndMove(Board& board,
 	board.switchTurn();
 
     if (board.isInCheck(!movingWhite))
+    {
+        return 1;
+    }
 
     return 0;
 }
