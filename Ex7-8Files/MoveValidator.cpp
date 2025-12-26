@@ -14,8 +14,8 @@ int MoveValidator::validateAndMove(Board& board,
         return 7;
 
 	// Checking if there is a piece at the source 
-    Piece* piece = board.getPieceAt(from);
-    if (!piece || piece->isWhitePiece() != board.isWhiteTurn())
+    Piece* piece = board.getPieceAt(to);
+    if (piece == nullptr)
         return 2;
 
 	// Checking which player's turn it is
