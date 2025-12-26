@@ -14,8 +14,8 @@ int MoveValidator::validateAndMove(Board& board,
         return 7;
 
 	// Checking if there is a piece at the source 
-    Piece* piece = board.getPieceAt(to);
-    if (piece == nullptr)
+    Piece* piece = board.getPieceAt(from);
+    if (!piece || piece->isWhitePiece() != board.isWhiteTurn())
         return 2;
 
 	// Checking which player's turn it is
@@ -66,6 +66,7 @@ int MoveValidator::validateAndMove(Board& board,
         {
             if (std::abs(dy) > 2)
                 return 6;
+
             if (target)
                 return 6;
 
