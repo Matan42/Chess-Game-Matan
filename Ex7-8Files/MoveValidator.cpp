@@ -7,26 +7,33 @@ int MoveValidator::validateAndMove(Board& board,
 {
 	// Check the points validity
     if (!from.isValid() || !to.isValid())
-        return 1;
+        return 5;
+
+    // If source point and destations
+    if (from == to)
+        return 7;
 
 	// Checking if there is a piece at the source 
     Piece* piece = board.getPieceAt(from);
-    if (!piece)
+    if (!piece || piece->isWhitePiece() != board.isWhiteTurn())
         return 2;
 
 	// Checking which player's turn it is
-    if (piece->isWhitePiece() != board.isWhiteTurn())
-        return 3;
-
-	// Checking if the target square has a piece of the same color
     Piece* target = board.getPieceAt(to);
     if (target && target->isWhitePiece() == piece->isWhitePiece())
-        return 5;
+        return 3;
+    
+
 
     char s = piece->getSymbol();
 
+    // Check for "sliding" pieces
+    if (s == 'B' || s == 'b' || s == 'R' || s == 'r' || s == 'Q' || s == 'q')
+    {
+        if (!board.isPathClear(from, to))
+            return 6;
+    }
    
-
 	// All the pieces except pawn (General handling)
     if (s != 'P' && s != 'p')
     {
@@ -37,13 +44,6 @@ int MoveValidator::validateAndMove(Board& board,
 			return 4;
         }
 	}
-
-    // Check for "sliding" pieces
-    if (s == 'B' || s == 'b' || s == 'R' || s == 'r' || s == 'Q' || s == 'q')
-    {
-        if (!board.isPathClear(from, to))
-            return 6;
-    }
 
 
     // Pawn special handling
