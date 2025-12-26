@@ -4,6 +4,7 @@
 #include "Bishop.h"
 #include "Rook.h"
 #include "Queen.h"
+#include "King.h"
 
 // Constructor / Destructor
 Board::Board()
@@ -115,28 +116,85 @@ void Board::initBoard()
 	// Variables
 	int  i = 0;
 
-	// Placing Pieces
+	// Placing Pawns
     for (i = 0; i < BOARD_SIZE; ++i)
     {
         board[1][i] = new Pawn(Point(i, 1), 'p');
         board[6][i] = new Pawn(Point(i, 6), 'P');
     }
 
+	// Knights
     board[0][1] = new Knight(Point(1, 0), 'n');
     board[0][6] = new Knight(Point(6, 0), 'n');
     board[7][1] = new Knight(Point(1, 7), 'N');
     board[7][6] = new Knight(Point(6, 7), 'N');
 
+    // Bishops
     board[0][2] = new Bishop(Point(2, 0), 'b');
     board[0][5] = new Bishop(Point(5, 0), 'b');
     board[7][2] = new Bishop(Point(2, 7), 'B');
     board[7][5] = new Bishop(Point(5, 7), 'B');
 
+    // Rooks
     board[0][0] = new Rook(Point(0, 0), 'r');
     board[0][7] = new Rook(Point(7, 0), 'r');
     board[7][0] = new Rook(Point(0, 7), 'R');
     board[7][7] = new Rook(Point(7, 7), 'R');
 
+    // Queens
     board[0][3] = new Queen(Point(3, 0), 'q');
     board[7][3] = new Queen(Point(3, 7), 'Q');
+
+    // Kings
+    board[0][4] = new King(Point(4, 0), 'k');
+    board[7][4] = new King(Point(4, 7), 'K');
+}
+
+
+Point Board::findKing(bool whiteKing) const
+{
+    for (int y = 0; y < BOARD_SIZE; y++)
+    {
+        for (int x = 0; x < BOARD_SIZE; x++)
+        {
+            Piece* p = board[y][x];
+            if (p && p->getSymbol() == (whiteKing ? 'K' : 'k'))
+            {
+                return p->getPosition();
+            }
+        }
+    }
+
+    return Point(-1, -1);
+}
+
+bool Board::isInCheck(bool white) const
+{
+    Point kingPos = findKing(white);
+    if (!kingPos.isValid())
+        return false;
+
+    for (int y = 0; y < BOARD_SIZE; y++)
+    {
+        for (int x = 0; x < BOARD_SIZE; x++)
+        {
+            Piece* p = board[y][x];
+            if (p && p->isWhitePiece() != white)
+            {
+                if (p->isMoveLegal(Point(x, y), kingPos))
+                {
+                    char s = p->getSymbol();
+                    bool needsPath =
+                        (s == 'B' || s == 'b' ||
+                            s == 'R' || s == 'r' ||
+                            s == 'Q' || s == 'q');
+
+                    if (!needsPath || isPathClear(Point(x, y), kingPos))
+                        return true;
+                }
+            }
+        }
+    }
+
+    return false;
 }

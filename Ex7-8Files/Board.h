@@ -15,7 +15,7 @@ class Board
 private:
     Piece* board[BOARD_SIZE][BOARD_SIZE];   // 8x8 chess board
     bool whiteTurn;       // true = white's turn, false = black's turn
-
+    Point findKing(bool whiteKing) const;
     void clearBoard();
 
 public:
@@ -53,4 +53,7 @@ public:
 
     // Just a function to switch the turn
     void switchTurn();
+
+    //Function that checks if the king is in a check (Should be used after every move)
+    bool isInCheck(bool white) const;
 };

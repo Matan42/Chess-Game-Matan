@@ -22,6 +22,7 @@
     <ClCompile Include="..\Ex7-8Files\Bishop.cpp" />
     <ClCompile Include="..\Ex7-8Files\Board.cpp" />
     <ClCompile Include="..\Ex7-8Files\ChessGame.cpp" />
+    <ClCompile Include="..\Ex7-8Files\King.cpp" />
     <ClCompile Include="..\Ex7-8Files\Knight.cpp" />
     <ClCompile Include="..\Ex7-8Files\MoveValidator.cpp" />
     <ClCompile Include="..\Ex7-8Files\Pawn.cpp" />
@@ -36,6 +37,7 @@
     <ClInclude Include="..\Ex7-8Files\Bishop.h" />
     <ClInclude Include="..\Ex7-8Files\Board.h" />
     <ClInclude Include="..\Ex7-8Files\ChessGame.h" />
+    <ClInclude Include="..\Ex7-8Files\King.h" />
     <ClInclude Include="..\Ex7-8Files\Knight.h" />
     <ClInclude Include="..\Ex7-8Files\MoveValidator.h" />
     <ClInclude Include="..\Ex7-8Files\Pawn.h" />
