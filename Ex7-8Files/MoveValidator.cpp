@@ -25,6 +25,13 @@ int MoveValidator::validateAndMove(Board& board,
 
     char s = piece->getSymbol();
 
+    // Check for "sliding" pieces
+    if (s == 'B' || s == 'b' || s == 'R' || s == 'r' || s == 'Q' || s == 'q')
+    {
+        if (!board.isPathClear(from, to))
+            return 6;
+    }
+
 	// All the pieces except pawn (General handling)
     if (s != 'P' && s != 'p')
     {
@@ -75,48 +82,11 @@ int MoveValidator::validateAndMove(Board& board,
         }
     }
 
-	// Check for "sliding" pieces
-    if (s == 'B' || s == 'b' || s == 'R' || s == 'r' || s == 'Q' || s == 'q')
-    {
-        if (!board.isPathClear(from, to))
-            return 6;
-    }
+	
 
-	// Do the move and because we reached here it is valid
+	// Do the move and because we reached here it is valid plus switch the turn
     board.movePieceRaw(from, to);
+	board.switchTurn();
     return 0;
 }
 
-
-bool MoveValidator::validatePawnMove(Board& board,
-    Piece* pawn,
-    const Point& from,
-    const Point& to)
-{
-	int dx = 0, dy = 0, dir = 0, midY = 0;
-
-    dx = to.getX() - from.getX();
-    dy = to.getY() - from.getY();
-    dir = pawn->isWhitePiece() ? -1 : 1;
-
-    // אלכסון – חייב לאכול
-    if (std::abs(dx) == 1 && dy == dir)
-        return board.getPieceAt(to) != nullptr;
-
-	// In front has to be empty
-    if (dx == 0)
-    {
-        if (board.getPieceAt(to) != nullptr)
-            return false;
-
-        if (std::abs(dy) == 2)
-        {
-            midY = from.getY() + dir;
-            if (board.getPieceAt(Point(from.getX(), midY)) != nullptr)
-                return false;
-        }
-        return true;
-    }
-
-    return false;
-}

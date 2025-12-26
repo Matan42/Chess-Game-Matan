@@ -50,4 +50,7 @@ public:
     bool isWhiteTurn() const;
 
     void movePieceRaw(const Point& from, const Point& to);
+
+    // Just a function to switch the turn
+    void switchTurn();
 };

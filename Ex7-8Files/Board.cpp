@@ -75,8 +75,6 @@ void Board::movePieceRaw(const Point& from, const Point& to)
     board[to.getY()][to.getX()] = piece;
     board[from.getY()][from.getX()] = nullptr;
     piece->move(to);
-
-    whiteTurn = !whiteTurn;
 }
 
 bool Board::isPathClear(const Point& from, const Point& to) const
@@ -104,6 +102,13 @@ bool Board::isPathClear(const Point& from, const Point& to) const
 
     return true;
 }
+
+
+void Board::switchTurn()
+{
+    whiteTurn = !whiteTurn;
+}
+
 
 void Board::initBoard()
 {
