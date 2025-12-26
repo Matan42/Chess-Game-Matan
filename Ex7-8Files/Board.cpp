@@ -150,7 +150,6 @@ void Board::initBoard()
     board[7][4] = new King(Point(4, 7), 'K');
 }
 
-
 Point Board::findKing(bool whiteKing) const
 {
     for (int y = 0; y < BOARD_SIZE; y++)
@@ -197,4 +196,60 @@ bool Board::isInCheck(bool white) const
     }
 
     return false;
+}
+
+
+bool Board::hasValidMove(bool white) const
+{
+    for (int y = 0; y < BOARD_SIZE; y++)
+    {
+        for (int x = 0; x < BOARD_SIZE; x++)
+        {
+            Piece* p = board[y][x];
+            if (p && p->isWhitePiece() != white)
+            {
+
+
+                /*
+                if (p->isMoveLegal(Point(x, y), kingPos))
+                {
+                    char s = p->getSymbol();
+                    bool needsPath =
+                        (s == 'B' || s == 'b' ||
+                            s == 'R' || s == 'r' ||
+                            s == 'Q' || s == 'q');
+
+                    if (!needsPath || isPathClear(Point(x, y), kingPos))
+                        return true;
+                }
+                */
+            }
+        }
+    }
+}
+
+
+
+bool Board::wouldCauseSelfCheck(const Point& from, const Point& to)
+{
+    Piece* moving = board[from.getY()][from.getX()];
+    Piece* captured = board[to.getY()][to.getX()];
+
+    // Save original position
+    Point originalPos = moving->getPosition();
+
+    // Make the move temporarily
+    board[to.getY()][to.getX()] = moving;
+    board[from.getY()][from.getX()] = nullptr;
+    moving->move(to);
+
+    // Check if this causes self-check
+    bool inCheck = isInCheck(moving->isWhitePiece());
+
+    // Restore board
+    board[from.getY()][from.getX()] = moving;
+    board[to.getY()][to.getX()] = captured;
+    moving->move(originalPos);
+
+    return inCheck;
 }

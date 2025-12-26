@@ -89,6 +89,19 @@ int MoveValidator::validateAndMove(Board& board,
         }
     }
 
+
+    //Try to move while in check
+    if (board.isInCheck(board.isWhiteTurn()))
+    {
+        return 6;
+    }
+
+
+    if (board.wouldCauseSelfCheck(from, to))
+    {
+        return 4;
+    }
+
 	
 
 	// Do the move and because we reached here it is valid plus switch the turn  

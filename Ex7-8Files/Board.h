@@ -56,4 +56,10 @@ public:
 
     //Function that checks if the king is in a check (Should be used after every move)
     bool isInCheck(bool white) const;
+
+    bool isMate(bool white) const;
+
+    bool hasValidMove(bool white) const;
+
+    bool wouldCauseSelfCheck(const Point& from, const Point& to);
 };
