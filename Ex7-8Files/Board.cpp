@@ -2,6 +2,8 @@
 #include "Pawn.h"
 #include "Knight.h"
 #include "Bishop.h"
+#include "Rook.h"
+#include "Queen.h"
 
 // Constructor / Destructor
 Board::Board()
@@ -124,4 +126,12 @@ void Board::initBoard()
     board[0][5] = new Bishop(Point(5, 0), 'b');
     board[7][2] = new Bishop(Point(2, 7), 'B');
     board[7][5] = new Bishop(Point(5, 7), 'B');
+
+    board[0][0] = new Rook(Point(0, 0), 'r');
+    board[0][7] = new Rook(Point(7, 0), 'r');
+    board[7][7] = new Rook(Point(7, 7), 'R');
+    board[0][7] = new Rook(Point(7, 0), 'R');
+
+    board[0][3] = new Queen(Point(3, 0), 'q');
+    board[7][3] = new Queen(Point(3, 7), 'Q');
 }

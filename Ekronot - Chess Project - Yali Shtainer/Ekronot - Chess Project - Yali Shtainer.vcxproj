@@ -27,6 +27,8 @@
     <ClCompile Include="..\Ex7-8Files\Pawn.cpp" />
     <ClCompile Include="..\Ex7-8Files\Piece.cpp" />
     <ClCompile Include="..\Ex7-8Files\Point.cpp" />
+    <ClCompile Include="..\Ex7-8Files\Queen.cpp" />
+    <ClCompile Include="..\Ex7-8Files\Rook.cpp" />
     <ClCompile Include="..\Ex7-8Files\Source.cpp" />
     <ClCompile Include="..\Ex7-8Files\stdafx.cpp" />
   </ItemGroup>
@@ -40,6 +42,8 @@
     <ClInclude Include="..\Ex7-8Files\Piece.h" />
     <ClInclude Include="..\Ex7-8Files\Pipe.h" />
     <ClInclude Include="..\Ex7-8Files\Point.h" />
+    <ClInclude Include="..\Ex7-8Files\Queen.h" />
+    <ClInclude Include="..\Ex7-8Files\Rook.h" />
     <ClInclude Include="..\Ex7-8Files\stdafx.h" />
     <ClInclude Include="..\Ex7-8Files\targetver.h" />
   </ItemGroup>
