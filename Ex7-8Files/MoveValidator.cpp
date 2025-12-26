@@ -98,11 +98,8 @@ int MoveValidator::validateAndMove(Board& board,
 	// Do the move and because we reached here it is valid plus switch the turn  
     board.movePieceRaw(from, to);
 	
-
-
     if (board.isInCheck(!piece->isWhitePiece()))
     {
-        board.switchTurn();
         return 1;
     }
 

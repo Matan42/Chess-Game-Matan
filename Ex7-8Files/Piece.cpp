@@ -22,9 +22,7 @@ Point Piece::getPosition() const
 
 void Piece::setPosition(const Point& p)
 {
-    // Shallow copy
     this->position = p;
-
 }
 
 bool Piece::isAlive() const
@@ -39,12 +37,12 @@ char Piece::getSymbol() const
 
 void Piece::setSymbol(const char symbol)
 {
-    if (symbol == 'R' || symbol == 'P' || symbol == 'B' || symbol == 'Q' || symbol == 'N')
+    if (symbol == 'R' || symbol == 'P' || symbol == 'B' || symbol == 'Q' || symbol == 'N' || symbol == 'K')
     {
         this->isWhite = true;
         this->symbol = symbol;
     }
-    else if (symbol == 'r' || symbol == 'p' || symbol == 'b' || symbol == 'q' || symbol == 'n')
+    else if (symbol == 'r' || symbol == 'p' || symbol == 'b' || symbol == 'q' || symbol == 'n' || symbol == 'k')
     {
         this->isWhite = false;
         this->symbol = symbol;
