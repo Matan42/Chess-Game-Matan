@@ -39,9 +39,7 @@ int MoveValidator::validateAndMove(Board& board,
     {
         if (!piece->isMoveLegal(from, to))
         {
-            if (s == 'N' || s == 'n')
-				return 6; // Knight specific code
-			return 4;
+			return 6;
         }
 	}
 
@@ -66,6 +64,8 @@ int MoveValidator::validateAndMove(Board& board,
         // forward move must be empty
         if (dx == 0)
         {
+            if (std::abs(dy) > 2)
+                return 6;
             if (target)
                 return 6;
 
