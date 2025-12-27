@@ -5,6 +5,7 @@
 #include "Rook.h"
 #include "Queen.h"
 #include "King.h"
+#include "ChessGame.h"
 
 // Constructor / Destructor
 Board::Board()
@@ -209,7 +210,6 @@ bool Board::isInCheck(bool white) const
     return false;
 }
 
-/*
 bool Board::hasValidMove(bool white) const
 {
     for (int y = 0; y < BOARD_SIZE; y++)
@@ -217,53 +217,75 @@ bool Board::hasValidMove(bool white) const
         for (int x = 0; x < BOARD_SIZE; x++)
         {
             Piece* p = board[y][x];
-            if (p && p->isWhitePiece() != white)
+            if (p && p->isWhitePiece() == white)
             {
-                
-                if (p->isMoveLegal(Point(x, y), kingPos))
-                {
-                    char s = p->getSymbol();
-                    bool needsPath =
-                        (s == 'B' || s == 'b' ||
-                            s == 'R' || s == 'r' ||
-                            s == 'Q' || s == 'q');
+                Point from(x, y);
 
-                    if (!needsPath || isPathClear(Point(x, y), kingPos))
-                        return true;
+                for (int ty = 0; ty < BOARD_SIZE; ty++)
+                {
+                    for (int tx = 0; tx < BOARD_SIZE; tx++)
+                    {
+                        Point to(tx, ty);
+
+                        if (!p->isMoveLegal(from, to))
+                            continue;
+
+                        char s = p->getSymbol();
+                        bool needsPath =
+                            (s == 'B' || s == 'b' ||
+                                s == 'R' || s == 'r' ||
+                                s == 'Q' || s == 'q');
+
+                        if (needsPath && !isPathClear(from, to))
+                            continue;
+
+                        if (!wouldCauseSelfCheck(from, to))
+                            return true;
+                    }
                 }
-                
             }
         }
     }
+    return false;
 }
-*/
 
+
+bool Board::isMate(bool white) const
+{
+    if (!isInCheck(white))
+    {
+        return false;
+    }
+
+    return (!hasValidMove(white));
+}
 
 // We call it the cherry on the top
 // The function that checks if the move that you are intending to do will cause check
 bool Board::wouldCauseSelfCheck(const Point& from, const Point& to)
 {
-    Piece* captured = nullptr;
-    if (to.isValid())
-        captured = board[to.getY()][to.getX()];
+    // Remove 'const' from this method if you need to modify the board.
+    // But for const-correctness, you should use 'mutable' or 'const_cast' if you must.
+    // However, the correct way is to make this method const and use 'const_cast' for the simulation.
 
-    Piece* moving = board[from.getY()][from.getX()];
-    captured = board[to.getY()][to.getX()];
+    // Cast away constness to simulate the move
+    Board* self = const_cast<Board*>(this);
 
-    // Save original position
+    Piece* captured = self->board[to.getY()][to.getX()];
+    Piece* moving = self->board[from.getY()][from.getX()];
+
     Point originalPos = moving->getPosition();
 
-    // Make the move temporarily
-    board[to.getY()][to.getX()] = moving;
-    board[from.getY()][from.getX()] = nullptr;
+    // simulate move
+    self->board[to.getY()][to.getX()] = moving;
+    self->board[from.getY()][from.getX()] = nullptr;
     moving->move(to);
 
-    // Check if this causes self-check
-    bool inCheck = isInCheck(moving->isWhitePiece());
+    bool inCheck = self->isInCheck(moving->isWhitePiece());
 
-    // Restore board
-    board[from.getY()][from.getX()] = moving;
-    board[to.getY()][to.getX()] = captured;
+    // undo move
+    self->board[from.getY()][from.getX()] = moving;
+    self->board[to.getY()][to.getX()] = captured;
     moving->move(originalPos);
 
     return inCheck;

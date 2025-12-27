@@ -31,6 +31,7 @@ public:
     */
     ~Board();
 
+
     /*
     Initializes the board with the starting chess position
     */

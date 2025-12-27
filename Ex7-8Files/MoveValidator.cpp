@@ -90,9 +90,11 @@ int MoveValidator::validateAndMove(Board& board,
     // Perform move
     board.movePieceRaw(from, to);
 
-    // Taking care of the prmotion part
-
-	
+	// Check for mate
+    if (board.isMate(!piece->isWhitePiece()))
+    {
+        return 8;
+    }
     if (board.isInCheck(!piece->isWhitePiece()))
     {
         return 1;
