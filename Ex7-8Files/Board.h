@@ -31,6 +31,7 @@ public:
     */
     ~Board();
 
+
     /*
     Initializes the board with the starting chess position
     */
@@ -61,5 +62,7 @@ public:
 
     bool hasValidMove(bool white) const;
 
-    bool wouldCauseSelfCheck(const Point& from, const Point& to);
+    // Change wouldCauseSelfCheck to const-correctness
+    bool wouldCauseSelfCheck(const Point& from, const Point& to) const;
+
 };
