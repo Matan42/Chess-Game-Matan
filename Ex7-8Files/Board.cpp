@@ -5,7 +5,7 @@
 #include "Rook.h"
 #include "Queen.h"
 #include "King.h"
-#include "ChessGame.h"
+
 
 // Constructor / Destructor
 Board::Board()
@@ -157,10 +157,8 @@ void Board::initBoard()
     board[7][4] = new King(Point(4, 7), 'K');
 }
 
-// A function to find the king position (White or Black)
 Point Board::findKing(bool whiteKing) const
 {
-    // Finding the kinf returning the position
     for (int y = 0; y < BOARD_SIZE; y++)
     {
         for (int x = 0; x < BOARD_SIZE; x++)
@@ -176,15 +174,12 @@ Point Board::findKing(bool whiteKing) const
     return Point(-1, -1);
 }
 
-
-// Function that checks if the king is in check             
 bool Board::isInCheck(bool white) const
 {
     Point kingPos = findKing(white);
     if (!kingPos.isValid())
         return false;
 
-	// Matan did it I am sure that if you need any further explanation he can give it to you
     for (int y = 0; y < BOARD_SIZE; y++)
     {
         for (int x = 0; x < BOARD_SIZE; x++)
@@ -227,10 +222,14 @@ bool Board::hasValidMove(bool white) const
                     {
                         Point to(tx, ty);
 
-                        if (!p->isMoveLegal(from, to))
+                        // Skip moving onto a square occupied by own piece
+                        Piece* target = board[ty][tx];
+                        if (target && target->isWhitePiece() == white)
                             continue;
 
                         char s = p->getSymbol();
+
+                        // Sliding pieces need path-check (exclude King — it is not a sliding piece)
                         bool needsPath =
                             (s == 'B' || s == 'b' ||
                                 s == 'R' || s == 'r' ||
@@ -239,6 +238,54 @@ bool Board::hasValidMove(bool white) const
                         if (needsPath && !isPathClear(from, to))
                             continue;
 
+                        // Pawn-specific legality (we don't have Board-aware isMoveLegal here,
+                        // so replicate the relevant occupancy-aware pawn rules)
+                        if (s == 'P' || s == 'p')
+                        {
+                            int dx = to.getX() - from.getX();
+                            int dy = to.getY() - from.getY();
+                            int dir = p->isWhitePiece() ? -1 : 1;
+
+                            // Diagonal capture
+                            if (std::abs(dx) == 1 && dy == dir)
+                            {
+                                if (!target)
+                                    continue;
+                            }
+                            // Forward move
+                            else if (dx == 0)
+                            {
+                                if (dy != dir && dy != 2 * dir)
+                                    continue;
+
+                                if (target)
+                                    continue;
+
+                                // Double step: check start row and mid-square empty
+                                if (dy == 2 * dir)
+                                {
+                                    int startRow = p->isWhitePiece() ? 6 : 1;
+                                    if (from.getY() != startRow)
+                                        continue;
+
+                                    int midY = from.getY() + dir;
+                                    if (board[midY][from.getX()])
+                                        continue;
+                                }
+                            }
+                            else
+                            {
+                                continue;
+                            }
+                        }
+                        else
+                        {
+                            // Non-pawn pieces: rely on piece-specific geometry check
+                            if (!p->isMoveLegal(from, to))
+                                continue;
+                        }
+
+                        // If this move doesn't leave the mover in check, it's a valid move
                         if (!wouldCauseSelfCheck(from, to))
                             return true;
                     }
@@ -260,15 +307,8 @@ bool Board::isMate(bool white) const
     return (!hasValidMove(white));
 }
 
-// We call it the cherry on the top
-// The function that checks if the move that you are intending to do will cause check
-bool Board::wouldCauseSelfCheck(const Point& from, const Point& to)
+bool Board::wouldCauseSelfCheck(const Point& from, const Point& to) const
 {
-    // Remove 'const' from this method if you need to modify the board.
-    // But for const-correctness, you should use 'mutable' or 'const_cast' if you must.
-    // However, the correct way is to make this method const and use 'const_cast' for the simulation.
-
-    // Cast away constness to simulate the move
     Board* self = const_cast<Board*>(this);
 
     Piece* captured = self->board[to.getY()][to.getX()];
@@ -290,3 +330,4 @@ bool Board::wouldCauseSelfCheck(const Point& from, const Point& to)
 
     return inCheck;
 }
+

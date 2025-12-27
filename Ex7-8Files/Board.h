@@ -1,5 +1,4 @@
 #pragma once
-#pragma once
 #include "Point.h"
 #include "Piece.h"
 
@@ -61,12 +60,14 @@ public:
     //Function that checks if the king is in a check (Should be used after every move)
     bool isInCheck(bool white) const;
 
-    // A function that checks if the current situation is mate
+	// A function that checks if the player is in mate
     bool isMate(bool white) const;
 
-    // Check if there is a valid move available
+	// A function that checks if the player has any valid move
     bool hasValidMove(bool white) const;
 
-    // If the move that you are intending to do will cause check
-    bool wouldCauseSelfCheck(const Point& from, const Point& to);
+    // Change wouldCauseSelfCheck to const-correctness
+    bool wouldCauseSelfCheck(const Point& from, const Point& to) const;
+
+
 };
