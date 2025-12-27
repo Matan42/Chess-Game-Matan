@@ -5,7 +5,7 @@
 #include "Rook.h"
 #include "Queen.h"
 #include "King.h"
-
+#include "ChessGame.h"
 
 // Constructor / Destructor
 Board::Board()
@@ -37,7 +37,6 @@ void Board::clearBoard()
     // Variables
     int i = 0, j = 0;
 
-	// Put everywhere on the board nullptr and delete the pieces
     for (i = 0; i < BOARD_SIZE; ++i)
     {
         for (j = 0; j < BOARD_SIZE; ++j)
@@ -53,7 +52,6 @@ void Board::clearBoard()
 
 
 // Public methods
-// Getting the piece at the given point
 Piece* Board::getPieceAt(const Point& p) const
 {
     if (!p.isValid())
@@ -70,15 +68,12 @@ bool Board::isWhiteTurn() const
 
 void Board::movePieceRaw(const Point& from, const Point& to)
 {
-	// Just moving the piece without any validation (All of the validation is in MoveValidator)
     Piece* piece = board[from.getY()][from.getX()];
     Piece* target = board[to.getY()][to.getX()];
 
-	// IF capturing we need to delete the target piece
     if (target)
         delete target;
 
-	// Moving the piece and clearing the from position
     board[to.getY()][to.getX()] = piece;
     board[from.getY()][from.getX()] = nullptr;
     piece->move(to);
@@ -86,8 +81,8 @@ void Board::movePieceRaw(const Point& from, const Point& to)
 
 bool Board::isPathClear(const Point& from, const Point& to) const
 {
-	// Variables
-	int dx = 0, dy = 0, stepX = 0, stepY = 0, x = 0, y = 0;
+    // Variables
+    int dx = 0, dy = 0, stepX = 0, stepY = 0, x = 0, y = 0;
 
     dx = to.getX() - from.getX();
     dy = to.getY() - from.getY();
@@ -98,7 +93,6 @@ bool Board::isPathClear(const Point& from, const Point& to) const
     x = from.getX() + stepX;
     y = from.getY() + stepY;
 
-	// Check each square along the path until reaching the destination to know if clear or not
     while (x != to.getX() || y != to.getY())
     {
         if (board[y][x] != nullptr)
@@ -120,17 +114,17 @@ void Board::switchTurn()
 
 void Board::initBoard()
 {
-	// Variables
-	int  i = 0;
+    // Variables
+    int  i = 0;
 
-	// Placing Pawns
+    // Placing Pawns
     for (i = 0; i < BOARD_SIZE; ++i)
     {
         board[1][i] = new Pawn(Point(i, 1), 'p');
         board[6][i] = new Pawn(Point(i, 6), 'P');
     }
 
-	// Knights
+    // Knights
     board[0][1] = new Knight(Point(1, 0), 'n');
     board[0][6] = new Knight(Point(6, 0), 'n');
     board[7][1] = new Knight(Point(1, 7), 'N');
@@ -309,6 +303,11 @@ bool Board::isMate(bool white) const
 
 bool Board::wouldCauseSelfCheck(const Point& from, const Point& to) const
 {
+    // Remove 'const' from this method if you need to modify the board.
+    // But for const-correctness, you should use 'mutable' or 'const_cast' if you must.
+    // However, the correct way is to make this method const and use 'const_cast' for the simulation.
+
+    // Cast away constness to simulate the move
     Board* self = const_cast<Board*>(this);
 
     Piece* captured = self->board[to.getY()][to.getX()];
@@ -330,4 +329,3 @@ bool Board::wouldCauseSelfCheck(const Point& from, const Point& to) const
 
     return inCheck;
 }
-

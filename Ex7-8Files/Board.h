@@ -1,4 +1,5 @@
 #pragma once
+#pragma once
 #include "Point.h"
 #include "Piece.h"
 
@@ -49,9 +50,6 @@ public:
     */
     bool isWhiteTurn() const;
 
-    // Taking care of moving the piece (Inside there is the capture end every thing like that)
-    // Input: the function get two points one from where tto move and thee second where to land
-    // Output: none
     void movePieceRaw(const Point& from, const Point& to);
 
     // Just a function to switch the turn
@@ -60,14 +58,12 @@ public:
     //Function that checks if the king is in a check (Should be used after every move)
     bool isInCheck(bool white) const;
 
-	// A function that checks if the player is in mate
+	// Checks if the player is in mate
     bool isMate(bool white) const;
 
-	// A function that checks if the player has any valid move
+	// Checks if the player has any valid moves left
     bool hasValidMove(bool white) const;
 
     // Change wouldCauseSelfCheck to const-correctness
     bool wouldCauseSelfCheck(const Point& from, const Point& to) const;
-
-
 };
