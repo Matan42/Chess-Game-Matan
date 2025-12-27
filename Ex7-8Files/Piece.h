@@ -24,6 +24,7 @@ public:
     */
     virtual ~Piece();
 
+    // The basic check for eacg of the inhereted classes (Pure virtual here)
     virtual bool isMoveLegal(const Point& from, const Point& to) const = 0;
 
     virtual void move(const Point& to);

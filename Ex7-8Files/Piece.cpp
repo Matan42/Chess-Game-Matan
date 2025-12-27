@@ -9,12 +9,13 @@ Piece::Piece(const Point& position, char symbol)
 
 Piece::~Piece() {}
 
+// Just moving the piece to the new position
 void Piece::move(const Point& to)
 {
     this->position = to;
 }
 
-
+// All the function below do not need much explanation the name says it all
 Point Piece::getPosition() const
 {
     return this->position;

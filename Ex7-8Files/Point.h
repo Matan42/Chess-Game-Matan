@@ -82,12 +82,11 @@ public:
 
 	// Setters
 	// All of then set one of the proprties 
-
-
 	void setX(int x);
 
 	void setY(int y);
 
+	// Checking if the point is valid in the current situation (Board[8][8] means all value between 0 - 7)
 	bool isValid() const;
 
 

@@ -36,6 +36,5 @@ int ChessGame::handleMove(const std::string& move)
 
 std::string ChessGame::getBoardString() const
 {
-    // Temporary fixed board string (will be built dynamically later)
     return "rnbqkbnrpppppppp################################PPPPPPPPRNBQKBNR0";
 }

@@ -5,10 +5,10 @@
 class MoveValidator
 {
 public:
+    // Take care of realy every thing you can think about revolving the validation of moving
+    // Input: the board and the move that we want to make (two point from and to (Where we want to land))
+    // Output: the code that the action needs
     static int validateAndMove(Board& board, const Point& from, const Point& to);
 
 private:
-	// Because pawn move are special we have a special function to validate them (Also for the future en passont promotion if we are going to do)
-    static bool validatePawnMove(Board& board, Piece* pawn,
-        const Point& from, const Point& to);
 };

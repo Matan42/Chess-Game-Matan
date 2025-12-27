@@ -49,6 +49,9 @@ public:
     */
     bool isWhiteTurn() const;
 
+    // Taking care of moving the piece (Inside there is the capture end every thing like that)
+    // Input: the function get two points one from where tto move and thee second where to land
+    // Output: none
     void movePieceRaw(const Point& from, const Point& to);
 
     // Just a function to switch the turn
@@ -57,9 +60,12 @@ public:
     //Function that checks if the king is in a check (Should be used after every move)
     bool isInCheck(bool white) const;
 
+    // A function that checks if the current situation is mate
     bool isMate(bool white) const;
 
+    // Check if there is a valid move available
     bool hasValidMove(bool white) const;
 
+    // If the move that you are intending to do will cause check
     bool wouldCauseSelfCheck(const Point& from, const Point& to);
 };

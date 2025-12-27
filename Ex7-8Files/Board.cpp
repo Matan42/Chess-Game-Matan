@@ -36,6 +36,7 @@ void Board::clearBoard()
     // Variables
     int i = 0, j = 0;
 
+	// Put everywhere on the board nullptr and delete the pieces
     for (i = 0; i < BOARD_SIZE; ++i)
     {
         for (j = 0; j < BOARD_SIZE; ++j)
@@ -51,6 +52,7 @@ void Board::clearBoard()
 
 
 // Public methods
+// Getting the piece at the given point
 Piece* Board::getPieceAt(const Point& p) const
 {
     if (!p.isValid())
@@ -67,12 +69,15 @@ bool Board::isWhiteTurn() const
 
 void Board::movePieceRaw(const Point& from, const Point& to)
 {
+	// Just moving the piece without any validation (All of the validation is in MoveValidator)
     Piece* piece = board[from.getY()][from.getX()];
     Piece* target = board[to.getY()][to.getX()];
 
+	// IF capturing we need to delete the target piece
     if (target)
         delete target;
 
+	// Moving the piece and clearing the from position
     board[to.getY()][to.getX()] = piece;
     board[from.getY()][from.getX()] = nullptr;
     piece->move(to);
@@ -92,6 +97,7 @@ bool Board::isPathClear(const Point& from, const Point& to) const
     x = from.getX() + stepX;
     y = from.getY() + stepY;
 
+	// Check each square along the path until reaching the destination to know if clear or not
     while (x != to.getX() || y != to.getY())
     {
         if (board[y][x] != nullptr)
@@ -150,8 +156,10 @@ void Board::initBoard()
     board[7][4] = new King(Point(4, 7), 'K');
 }
 
+// A function to find the king position (White or Black)
 Point Board::findKing(bool whiteKing) const
 {
+    // Finding the kinf returning the position
     for (int y = 0; y < BOARD_SIZE; y++)
     {
         for (int x = 0; x < BOARD_SIZE; x++)
@@ -167,12 +175,15 @@ Point Board::findKing(bool whiteKing) const
     return Point(-1, -1);
 }
 
+
+// Function that checks if the king is in check             
 bool Board::isInCheck(bool white) const
 {
     Point kingPos = findKing(white);
     if (!kingPos.isValid())
         return false;
 
+	// Matan did it I am sure that if you need any further explanation he can give it to you
     for (int y = 0; y < BOARD_SIZE; y++)
     {
         for (int x = 0; x < BOARD_SIZE; x++)
@@ -228,6 +239,8 @@ bool Board::hasValidMove(bool white) const
 */
 
 
+// We call it the cherry on the top
+// The function that checks if the move that you are intending to do will cause check
 bool Board::wouldCauseSelfCheck(const Point& from, const Point& to)
 {
     Piece* captured = nullptr;
